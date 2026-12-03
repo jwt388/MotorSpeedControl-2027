@@ -64,7 +64,7 @@ class Splash {
           String tfn = filename.replace(".txt", "");
           String fn = tfn.substring(0, 1).toUpperCase(Locale.ENGLISH) + tfn.substring(1);
           System.out.write(buffer, 0, length);
-          Telemetry.log(fn, buf);
+          Telemetry.log("Build/" + fn, buf);
         }
       } finally {
         System.out.println();

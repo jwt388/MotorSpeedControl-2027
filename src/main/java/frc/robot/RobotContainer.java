@@ -46,9 +46,9 @@ public class RobotContainer {
   /** Use this method to define your button->command mappings. */
   private void configureButtonBindings() {
     // Run the motor at the defined speed while the right or left trigger is held.
-    operatorController.rightTrigger().whileTrue(motor.runForward().withName("Motor: Run Forward"));
+    operatorController.a().whileTrue(motor.runForward().withName("Motor: Run Forward"));
 
-    operatorController.leftTrigger().whileTrue(motor.runReverse().withName("Motor: Run Reverse"));
+    operatorController.b().whileTrue(motor.runReverse().withName("Motor: Run Reverse"));
   }
 
   /**

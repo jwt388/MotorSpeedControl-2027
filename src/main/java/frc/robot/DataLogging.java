@@ -5,13 +5,7 @@ package frc.robot;
 import org.wpilib.datalog.DataLog;
 import org.wpilib.datalog.DoubleLogEntry;
 import org.wpilib.system.DataLogManager;
-import org.wpilib.driverstation.MatchState;
-import org.wpilib.driverstation.RobotState;
-import org.wpilib.driverstation.Alliance;
 import org.wpilib.driverstation.DriverStation;
-import org.wpilib.driverstation.MatchType;
-import org.wpilib.driverstation.DriverStationErrors;
-import org.wpilib.hardware.power.PowerDistribution;
 import org.wpilib.system.RobotController;
 import org.wpilib.system.Timer;
 import org.wpilib.telemetry.Telemetry;
@@ -20,7 +14,7 @@ import org.wpilib.telemetry.Telemetry;
 @java.lang.SuppressWarnings("java:S6548")
 public class DataLogging {
 
-  private DoubleLogEntry loopTime;
+  private final DoubleLogEntry loopTime;
   private double startTime;
   private boolean everBrownout = false;
 
@@ -40,7 +34,7 @@ public class DataLogging {
   }
 
   /**
-   * Gets the datalogging Singleton object.
+   * Gets the data logging Singleton object.
    *
    * @return DataLogging
    */
@@ -63,9 +57,9 @@ public class DataLogging {
       everBrownout = true;
     }
 
-    Telemetry.log("Batt Volt", RobotController.getBatteryVoltage());
-    Telemetry.log("Brown Out", RobotController.isBrownedOut());
-    Telemetry.log("Ever Browned Out", getEverBrownOut());
+    Telemetry.log("Power/Batt Volt", RobotController.getBatteryVoltage());
+    Telemetry.log("Power/Brown Out", RobotController.isBrownedOut());
+    Telemetry.log("Power/Ever Browned Out", getEverBrownOut());
 
     if (Constants.LOOP_TIMING_LOG) {
       loopTime.append(Timer.getTimestamp() - startTime);

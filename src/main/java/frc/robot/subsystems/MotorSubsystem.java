@@ -69,8 +69,6 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
 
     // Setup the encoder scale factors
     motorConfig.encoder
-        // .velocityConversionFactor(MotorConstants.MOTOR_ROTATIONS_PER_ENCODER_ROTATION)
-        // .positionConversionFactor(MotorConstants.MOTOR_ROTATIONS_PER_ENCODER_ROTATION)
         .quadratureMeasurementPeriod(10)
         .quadratureAverageDepth(2);
 
@@ -89,18 +87,14 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
 
     DataLogManager.log("Motor firmware version:" + motor.getFirmwareString());
 
-    // Set tolerances that will be used to determine when the motor is at the goal
-    // velocity.
-    // controller.setTolerance(MotorConstants.MOTOR_TOLERANCE_RPM); // 2027 equivalent?
-
     disableMotor();
 
     // Add buttons for the dashboard. Reset the button after command runs
     brakeCommandButton.set(false);
     
     Command brake = new InstantCommand(() -> {
-      setBrakeMode(false);
-      brakeCommandButton.set(true);
+      setBrakeMode(true);
+      brakeCommandButton.set(false);
     }).ignoringDisable(true);
 
     new Trigger(brakeCommandButton::get).onTrue(brake);
@@ -123,7 +117,6 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
     motorTelemetry.log("motor Position", encoder.getPosition());
     motorTelemetry.log("motor Current", getCurrent());
     motorTelemetry.log("motor Enabled", motorEnabled);
-    Telemetry.log("BUtton", brakeCommandButton.get());
   }
 
   /** Returns a Command that runs the motor forward at a tunable set speed. */
@@ -164,8 +157,7 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
 
   /**
    * Set the setpoint for the motor based on the tunable number. The PIDController
-   * drives the motor
-   * to this speed and holds it there.
+   * drives the motor to this speed and holds it there.
    */
   private void setFixedSetPoint(double scale) {
     controller.setSetpoint(scale * fixedRpm.get(), ControlType.kVelocity);
