@@ -2,18 +2,19 @@ package frc.robot;
 
 // Forked from FRC Team 2832 "The Livonia Warriors"
 
-import org.wpilib.util.datalog.DataLog;
-import org.wpilib.util.datalog.DoubleLogEntry;
+import org.wpilib.datalog.DataLog;
+import org.wpilib.datalog.DoubleLogEntry;
 import org.wpilib.system.DataLogManager;
 import org.wpilib.driverstation.MatchState;
 import org.wpilib.driverstation.RobotState;
 import org.wpilib.driverstation.Alliance;
+import org.wpilib.driverstation.DriverStation;
 import org.wpilib.driverstation.MatchType;
 import org.wpilib.driverstation.DriverStationErrors;
 import org.wpilib.hardware.power.PowerDistribution;
 import org.wpilib.system.RobotController;
 import org.wpilib.system.Timer;
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.telemetry.Telemetry;
 
 /** The DataLogging class contains all the logic for using telemetry. */
 @java.lang.SuppressWarnings("java:S6548")
@@ -31,7 +32,6 @@ public class DataLogging {
     // Record both DS control and joystick data. To
     DriverStation.startDataLog(DataLogManager.getLog(), Constants.LOG_JOYSTICK_DATA);
 
-    DataLogManager.log(String.format("Brownout Voltage: %f", RobotController.getBrownoutVoltage()));
     loopTime = new DoubleLogEntry(log, "/robot/LoopTime");
   }
 
@@ -63,29 +63,13 @@ public class DataLogging {
       everBrownout = true;
     }
 
-    SmartDashboard.putNumber("Batt Volt", RobotController.getBatteryVoltage());
-    SmartDashboard.putBoolean("Brown Out", RobotController.isBrownedOut());
-    SmartDashboard.putBoolean("Ever Browned Out", getEverBrownOut());
+    Telemetry.log("Batt Volt", RobotController.getBatteryVoltage());
+    Telemetry.log("Brown Out", RobotController.isBrownedOut());
+    Telemetry.log("Ever Browned Out", getEverBrownOut());
 
     if (Constants.LOOP_TIMING_LOG) {
       loopTime.append(Timer.getTimestamp() - startTime);
     }
-  }
-
-  /**
-   * Called from robot.java immediately after the robotContainer is created.
-   *
-   * @param robotContainer The robotContainer just constructed.
-   */
-  public void dataLogRobotContainerInit(RobotContainer robotContainer) {
-
-    PowerDistribution pdp = robotContainer.getPdp();
-
-    // Add hardware sendables here
-    SmartDashboard.putData("PDP", pdp);
-
-    // Log configuration info here
-    DataLogManager.log(String.format("PDP Can ID: %d", pdp.getModule()));
   }
 
   public void startLoopTime() {

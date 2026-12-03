@@ -1,8 +1,8 @@
 package frc.robot;
 
 import org.wpilib.system.Filesystem;
+import org.wpilib.telemetry.Telemetry;
 import org.wpilib.framework.RobotBase;
-import org.wpilib.smartdashboard.SmartDashboard;
 import java.io.BufferedInputStream;
 import java.io.FileInputStream;
 import java.io.InputStream;
@@ -64,7 +64,7 @@ class Splash {
           String tfn = filename.replace(".txt", "");
           String fn = tfn.substring(0, 1).toUpperCase(Locale.ENGLISH) + tfn.substring(1);
           System.out.write(buffer, 0, length);
-          SmartDashboard.putString(fn, buf);
+          Telemetry.log(fn, buf);
         }
       } finally {
         System.out.println();
