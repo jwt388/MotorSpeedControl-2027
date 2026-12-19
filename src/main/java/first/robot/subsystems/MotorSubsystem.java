@@ -26,7 +26,6 @@ import org.wpilib.system.DataLogManager;
 import org.wpilib.telemetry.Telemetry;
 import org.wpilib.telemetry.TelemetryTable;
 import org.wpilib.command2.Command;
-import org.wpilib.command2.CommandScheduler;
 import org.wpilib.command2.FunctionalCommand;
 import org.wpilib.command2.InstantCommand;
 import org.wpilib.command2.SubsystemBase;
@@ -194,8 +193,6 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
 
       // Reset the PID controller to clear any previous state
       motorEnabled = true;
-
-      DataLogManager.log("Motor Enabled");
     }
   }
 
@@ -209,13 +206,6 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
     // Clear the enabled flag and update the controller to zero the motor command
     motorEnabled = false;
     controller.setSetpoint(0.0, ControlType.kVoltage);
-
-    // Cancel any command that is active
-    Command currentCommand = CommandScheduler.getInstance().requiring(this);
-    if (currentCommand != null) {
-      CommandScheduler.getInstance().cancel(currentCommand);
-    }
-    DataLogManager.log("motor Disabled CurSpeed=" + getSpeed());
   }
 
   /**
