@@ -2,17 +2,19 @@
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
-package frc.robot;
+package first.robot;
 
-import org.wpilib.driverstation.MatchState;
-import org.wpilib.driverstation.RobotState;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchType;
-import org.wpilib.driverstation.DriverStationErrors;
-import org.wpilib.framework.TimedRobot;
-import org.wpilib.command2.Command;
+import org.wpilib.framework.OpModeRobot;
+import org.wpilib.hardware.bus.CANPort;
+import org.wpilib.hardware.power.PowerDistribution;
+import org.wpilib.telemetry.Telemetry;
+
+import first.robot.Constants.OIConstants;
+import first.robot.subsystems.MotorSubsystem;
+import first.sim.RobotModel;
+
 import org.wpilib.command2.CommandScheduler;
-import frc.sim.RobotModel;
+import org.wpilib.command2.button.CommandXboxController;
 
 /**
  * The VM is configured to automatically run this class, and to call the
@@ -23,11 +25,19 @@ import frc.sim.RobotModel;
  * build.gradle file in the
  * project.
  */
-public class Robot extends TimedRobot {
-  private Command autonomousCommand;
-  private final RobotContainer robotContainer;
+public class Robot extends OpModeRobot {
   private final DataLogging datalog;
 
+  // The robot's mechanisms
+  public final PowerDistribution pdp = new PowerDistribution(CANPort.CAN_S0);
+  public final MotorSubsystem motor = new MotorSubsystem();
+
+  // The driver's controller
+  public final CommandXboxController operatorController =
+      new CommandXboxController(OIConstants.OPERATOR_CONTROLLER_PORT);
+
+  // Create the motor subsystem.
+  
   /**
    * {@code Robot} Robot constructor. It is used to create the robot
    * container, and can optionally be used for any initialization code.
@@ -40,11 +50,9 @@ public class Robot extends TimedRobot {
     // Print our splash screen info.
     Splash.printAllStatusFiles();
 
-    // Instantiate our RobotContainer. This will perform all our button bindings,
-    // and put our
-    // autonomous chooser on the dashboard.
-    robotContainer = new RobotContainer();
-
+    // Keep the drive stopped whenever nothing else is driving it. The teleop opmode replaces this
+    // with operator control while it is running.
+    motor.setDefaultCommand(motor.idle());
   }
 
   /**
@@ -60,6 +68,9 @@ public class Robot extends TimedRobot {
    */
   @Override
   public void robotPeriodic() {
+    datalog.startLoopTime();
+
+    // xxxxxxxxxxxxx xxxxxxxxxxxxx xxxxxxxxxx xxxxxxxxxxxx xxxxxxxxx xxxxxx xxxxxxx xxxxxxx xxxx xxxxxx 
     // Runs the Scheduler. This is responsible for polling buttons, adding
     // newly-scheduled commands,
     // running already-scheduled commands, removing finished or interrupted
@@ -69,7 +80,10 @@ public class Robot extends TimedRobot {
     // for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
 
-    robotContainer.updateTelemetry();
+    // Put subsystems to telemetry.
+    Telemetry.log("Motor Subsystem", motor);
+    Telemetry.log("PDP", pdp);
+       motor.periodic();
 
     // Must be at the end of robotPeriodic
     datalog.periodic();
@@ -83,76 +97,13 @@ public class Robot extends TimedRobot {
       simModel.reset();
     }
 
-    CommandScheduler.getInstance().cancelAll();
-    this.robotContainer.disableSubsystems();
+    motor.disableMotor();
   }
 
   @Override
   public void disabledPeriodic() {
     // Add code to run repeatedly while disabled.
     datalog.startLoopTime();
-  }
-
-  /**
-   * {@code autonomousInit} runs when the robot enters autonomous mode. It is used
-   * to schedule the
-   * desired autonomous command selected by your {@link RobotContainer} class.
-   */
-  @Override
-  public void autonomousInit() {
-
-    autonomousCommand = robotContainer.getAutonomousCommand();
-
-    // schedule the autonomous command (example)
-    if (autonomousCommand != null) {
-      CommandScheduler.getInstance().schedule(autonomousCommand);
-    }
-  }
-
-  /** This function is called periodically during autonomous. */
-  @Override
-  public void autonomousPeriodic() {
-    datalog.startLoopTime();
-    // Add code to run repeatedly during Autonomous mode.
-  }
-
-  /** This function is called once at the start of operator control. */
-  @Override
-  public void teleopInit() {
-    // This makes sure that the autonomous stops running when
-    // teleop starts running. If you want the autonomous to
-    // continue until interrupted by another command, remove
-    // this line or comment it out.
-    if (this.autonomousCommand != null) {
-      this.autonomousCommand.cancel();
-    }
-  }
-
-  /** This function is called periodically during operator control. */
-  @Override
-  public void teleopPeriodic() {
-    datalog.startLoopTime();
-    // Add code to run repeatedly during Teleop mode.
-  }
-
-  /** This function is called once at the start of test mode. */
-  @Override
-  public void utilityInit() {
-    // Cancels all running commands at the start of test mode.
-    CommandScheduler.getInstance().cancelAll();
-    // Generally test mode will have the same Init and Periodic code as Teleop,
-    // so call them here. Replace if desired.
-    teleopInit();
-  }
-
-  /** This function is called periodically during test mode. */
-  @Override
-  public void utilityPeriodic() {
-    // Generally test mode will have the same Init and Periodic code as Teleop,
-    // so call them here. Replace if desired. If you don't call teleopPeriodic
-    // here, then add a call to StartLoopTime.
-    teleopPeriodic();
-    // Add code to run repeatedly during Test mode.
   }
 
   /*
@@ -179,9 +130,5 @@ public class Robot extends TimedRobot {
     if (isSimulation() && simModel != null) {
       simModel.update();
     }
-  }
-
-  public RobotContainer getRobotContainer() {
-    return robotContainer;
   }
 }

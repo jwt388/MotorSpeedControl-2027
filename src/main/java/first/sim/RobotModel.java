@@ -1,4 +1,4 @@
-package frc.sim;
+package first.sim;
 
 /* Code poached from https://github.com/RobotCasserole1736/TheBestSwerve2021 */
 
@@ -6,7 +6,9 @@ import org.wpilib.framework.RobotBase;
 import org.wpilib.simulation.BatterySim;
 import org.wpilib.simulation.PDPSim;
 import org.wpilib.simulation.RoboRioSim;
-import frc.robot.Robot;
+
+import first.robot.Robot;
+
 import java.util.Random;
 
 public class RobotModel {
@@ -38,9 +40,9 @@ public class RobotModel {
       return;
     }
 
-    simMotor = new MotorModel(robot.getRobotContainer().getMotorSubsystem());
+    simMotor = new MotorModel(robot.motor);
 
-    simpdp = new PDPSim(robot.getRobotContainer().getPdp());
+    simpdp = new PDPSim(robot.pdp);
     reset();
   }
 

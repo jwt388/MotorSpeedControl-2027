@@ -2,7 +2,7 @@
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
-package frc.robot.subsystems;
+package first.robot.subsystems;
 
 import com.revrobotics.PersistMode;
 import com.revrobotics.RelativeEncoder;
@@ -13,6 +13,10 @@ import com.revrobotics.spark.SparkLowLevel.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+
+import first.robot.Constants.MotorConstants;
+import first.robot.util.TunableNumber;
+
 import com.revrobotics.spark.config.SparkMaxConfig;
 
 import org.wpilib.math.util.MathUtil;
@@ -29,9 +33,6 @@ import org.wpilib.command2.SubsystemBase;
 import org.wpilib.command2.button.CommandXboxController;
 import org.wpilib.command2.button.Trigger;
 import org.wpilib.hardware.bus.CANPort;
-
-import frc.robot.Constants.MotorConstants;
-import frc.robot.util.TunableNumber;
 
 /** Motor with PID plus feedforward speed control. */
 public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
@@ -117,6 +118,15 @@ public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
     motorTelemetry.log("motor Position", encoder.getPosition());
     motorTelemetry.log("motor Current", getCurrent());
     motorTelemetry.log("motor Enabled", motorEnabled);
+  }
+
+  // Keeps the motors stopped (and the DifferentialDrive motor safety fed) whenever no other command
+  // is driving. Used as the default command outside of teleop.
+  @Override
+  public Command idle() {
+    return runOnce(
+      this::disableMotor
+    ).withName("Motor: Idle"); 
   }
 
   /** Returns a Command that runs the motor forward at a tunable set speed. */

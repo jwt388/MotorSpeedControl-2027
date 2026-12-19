@@ -1,9 +1,9 @@
-package frc.robot.util;
+package first.robot.util;
 
 import org.wpilib.tunable.TunableDouble;
 import org.wpilib.tunable.Tunables;
 
-import frc.robot.Constants;
+import first.robot.Constants;
 
 /**
  * Class for a tunable number. Gets value from dashboard in tuning mode, returns default if not or

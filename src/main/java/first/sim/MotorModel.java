@@ -2,9 +2,14 @@
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
-package frc.sim;
+package first.sim;
 
 import com.revrobotics.sim.SparkMaxSim;
+
+import first.robot.Constants.MotorConstants;
+import first.robot.subsystems.MotorSubsystem;
+import first.sim.Constants.MotorSimConstants;
+
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.system.LinearSystem;
 import org.wpilib.math.system.DCMotor;
@@ -12,9 +17,6 @@ import org.wpilib.math.system.Models;
 import org.wpilib.simulation.BatterySim;
 import org.wpilib.simulation.FlywheelSim;
 import org.wpilib.simulation.RoboRioSim;
-import frc.robot.Constants.MotorConstants;
-import frc.robot.subsystems.MotorSubsystem;
-import frc.sim.Constants.MotorSimConstants;
 
 /**
  * A robot motor simulation based on a linear system model with Mech2d display.
