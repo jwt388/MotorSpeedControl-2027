@@ -18,11 +18,9 @@ import org.wpilib.command2.button.CommandXboxController;
 
 /**
  * The VM is configured to automatically run this class, and to call the
- * functions corresponding to
- * each mode, as described in the TimedRobot documentation. If you change the
- * name of this class or
- * the package after creating this project, you must also update the
- * build.gradle file in the
+ * functions corresponding to each mode, as described in the TimedRobot 
+ * documentation. If you change the name of this class or the package after 
+ * creating this project, you must also update the build.gradle file in the
  * project.
  */
 public class Robot extends OpModeRobot {
@@ -33,14 +31,12 @@ public class Robot extends OpModeRobot {
   public final MotorSubsystem motor = new MotorSubsystem();
 
   // The driver's controller
-  public final CommandXboxController operatorController =
-      new CommandXboxController(OIConstants.OPERATOR_CONTROLLER_PORT);
+  public final CommandXboxController operatorController = new CommandXboxController(
+      OIConstants.OPERATOR_CONTROLLER_PORT);
 
-  // Create the motor subsystem.
-  
   /**
    * {@code Robot} Robot constructor. It is used to create the robot
-   * container, and can optionally be used for any initialization code.
+   * mechanisms, and can optionally be used for any initialization code.
    */
   public Robot() {
 
@@ -50,40 +46,30 @@ public class Robot extends OpModeRobot {
     // Print our splash screen info.
     Splash.printAllStatusFiles();
 
-    // Keep the drive stopped whenever nothing else is driving it. The teleop opmode replaces this
-    // with operator control while it is running.
+    // Keep the drive stopped whenever nothing else is driving it. The teleop opmode
+    // replaces this with operator control while it is running.
     motor.setDefaultCommand(motor.idle());
-  }
+  } 
 
   /**
    * {@code robotPeriodic} called every 20 ms, no matter the mode. Use this for
-   * items like
-   * diagnostics that you want ran during disabled, autonomous, teleoperated and
-   * test.
-   *
-   * <p>
-   * This runs after the mode specific periodic functions, but before LiveWindow
-   * and
-   * SmartDashboard integrated updating.
+   * items like diagnostics that you want ran during disabled, or any OpMode.
    */
   @Override
   public void robotPeriodic() {
     datalog.startLoopTime();
 
-    // xxxxxxxxxxxxx xxxxxxxxxxxxx xxxxxxxxxx xxxxxxxxxxxx xxxxxxxxx xxxxxx xxxxxxx xxxxxxx xxxx xxxxxx 
     // Runs the Scheduler. This is responsible for polling buttons, adding
-    // newly-scheduled commands,
-    // running already-scheduled commands, removing finished or interrupted
-    // commands, and running
-    // subsystem periodic() methods. This must be called from the robot's periodic
-    // block in order
-    // for anything in the Command-based framework to work.
+    // newly-scheduled commands, running already-scheduled commands, removing 
+    // finished or interrupted commands, and running subsystem periodic() methods. 
+    // This must be called from the robot's periodic block in order for anything 
+    // in the Command-based framework to work.
     CommandScheduler.getInstance().run();
 
     // Put subsystems to telemetry.
     Telemetry.log("Motor Subsystem", motor);
     Telemetry.log("PDP", pdp);
-       motor.periodic();
+    motor.periodic();
 
     // Must be at the end of robotPeriodic
     datalog.periodic();
